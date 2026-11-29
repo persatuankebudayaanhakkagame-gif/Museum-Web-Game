@@ -234,12 +234,65 @@ button {
 .menu-buttons {
     position: absolute;
     right: 8%;
-    bottom: 12%;
+    bottom: 24%;
     z-index: 5;
     width: clamp(180px, 23%, 268px);
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.home-credits {
+    position: absolute;
+    right: 8%;
+    width: clamp(180px, 23%, 268px);
+    bottom: 2.5%;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: clamp(10px, 2vw, 24px);
+    padding: clamp(8px, 1.5vh, 14px) clamp(12px, 2vw, 24px);
+    color: #fff4df;
+    max-width: 92%;
+    border: 1px solid rgba(255, 231, 166, 0.35);
+    border-radius: 12px;
+    background: rgba(18, 12, 7, 0.84);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.home-credit {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(7px, 1vw, 12px);
+}
+
+.home-credit-logo {
+    flex: 0 0 auto;
+    width: clamp(30px, 6.5vh, 52px);
+    height: clamp(30px, 6.5vh, 52px);
+    object-fit: contain;
+}
+
+.home-credit-logo-council {
+    padding: 5px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.home-credit-copy { display: flex; flex-direction: column; gap: 4px; }
+.home-credit-role { font-size: clamp(10px, 1.1vw, 13px); color: #d9bd83; }
+.home-credit-name { font-size: clamp(11px, 1.35vw, 17px); font-weight: 500; line-height: 1.4; }
+
+@media (max-height: 460px) {
+    #start-menu .title-container { left: 5%; top: 6%; width: 48%; transform: none; }
+    #start-menu .menu-buttons { bottom: 28%; gap: 8px; }
+    #start-menu .menu-buttons .time-machine-btn { min-height: 40px; padding: 7px 14px; font-size: 18px; }
+    #start-menu .lang-switch .lang-btn { padding: 5px 8px; font-size: 12px; }
+    .home-credit-copy { gap: 2px; }
+    .home-credits { padding: 8px 12px; gap: 10px; }
 }
 
 #start-menu .time-machine-btn {
@@ -311,7 +364,7 @@ button {
 
 #intro-welcome {
     justify-content: flex-end;
-    padding-bottom: clamp(18px, 6vh, 56px);
+    padding-bottom: clamp(8px, 2vh, 18px);
     background-image:
         linear-gradient(rgba(10, 8, 5, 0.3), rgba(10, 8, 5, 0.6) 58%, rgba(10, 8, 5, 0.82)),
         url('assets/images/intro/courtyard-welcome-20260907.webp');
@@ -320,10 +373,13 @@ button {
 /* 爺爺奶奶站在中央大廳前，一左一右 */
 .intro-hosts {
     position: absolute;
-    inset: 0;
+    top: var(--welcome-host-top, 8px);
+    left: 0;
+    right: 0;
+    height: var(--welcome-host-height, 70%);
     z-index: 1;
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: center;
     gap: clamp(0px, 4vw, 40px);
     pointer-events: none;
@@ -345,8 +401,8 @@ button {
 
 .intro-host {
     width: auto;
-    height: clamp(52%, 74vh, 88%);
-    max-width: 46%;
+    height: 100%;
+    max-width: none;
     object-fit: contain;
     object-position: bottom center;
     filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
@@ -373,6 +429,17 @@ button {
     width: min(88%, 760px);
     padding: clamp(16px, 4vh, 30px) clamp(20px, 5vw, 44px);
     background: rgba(18, 12, 6, 0.78);
+}
+
+/* 量測所有對話步驟時使用，避免下一句換行造成角色縮放或跳位。 */
+.intro-welcome-panel.is-measuring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-height: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+    animation: none;
 }
 
 .intro-replies {
@@ -459,8 +526,6 @@ button {
         line-height: 1.75;
     }
 
-    .intro-host { height: 78%; }
-
     .intro-replies { gap: 8px; }
 
     .intro-scene .intro-replies .time-machine-btn-secondary {
@@ -473,6 +538,22 @@ button {
         min-height: 40px;
         font-size: clamp(14px, 2vw, 18px);
     }
+}
+
+#intro-welcome.is-compact .intro-welcome-panel {
+    padding: 8px 18px;
+}
+
+#intro-welcome.is-compact .intro-narration {
+    margin-bottom: 8px;
+    font-size: clamp(15px, 2.2vw, 19px);
+    line-height: 1.4;
+}
+
+#intro-welcome.is-compact .time-machine-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: clamp(14px, 2vw, 17px);
 }
 
 /* 遊戲入口 */
@@ -940,3 +1021,21 @@ button {
     }
     #game-wrapper { opacity: 0.3; pointer-events: none; }
 }
+
+/* 首頁音樂開關不佔用主要按鈕與署名的空間。 */
+.home-music-toggle {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 2;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #ffe7a6;
+    border-radius: 20px;
+    background: rgba(48, 23, 18, 0.9);
+    color: #fff4cf;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.home-music-toggle:focus-visible { outline: 3px solid #fff4cf; outline-offset: 3px; }
